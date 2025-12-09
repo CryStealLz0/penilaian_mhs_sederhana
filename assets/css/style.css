@@ -1,0 +1,244 @@
+/* ====== DASAR UMUM ====== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --primary: #2563eb; /* biru utama */
+  --primary-dark: #1d4ed8; /* biru lebih gelap */
+  --bg: #f3f4f6; /* abu abu lembut */
+  --border: #e5e7eb; /* abu abu garis */
+  --text: #111827; /* teks utama */
+}
+
+/* Background halaman */
+body {
+  background: linear-gradient(135deg, #e5e7eb, #f9fafb);
+  color: var(--text);
+}
+
+/* ====== CONTAINER UTAMA ====== */
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 24px 24px 32px;
+  border-radius: 10px;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* ====== JUDUL & HEADER ====== */
+h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+h2,
+h3 {
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Garis pemisah halus */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ====== FORM ====== */
+form {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.field-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input[type='text'],
+input[type='number'],
+input[type='password'],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background-color: #f9fafb;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='password']:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  background-color: #ffffff;
+}
+
+/* ====== BUTTON / TOMBOL ====== */
+button,
+input[type='submit'],
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+button:hover,
+input[type='submit']:hover,
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+button:active,
+input[type='submit']:active,
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* Tombol versi abu-abu (untuk kembali, dll) */
+.btn-secondary {
+  background: #6b7280;
+  box-shadow: 0 4px 10px rgba(55, 65, 81, 0.25);
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+}
+
+/* ====== LINK ====== */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Link kembali kecil */
+.link-back {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.link-back:hover {
+  color: var(--primary-dark);
+}
+
+/* ====== TABEL ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+table th,
+table td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+table th {
+  background: #e5edff;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+/* Untuk teks angka di tengah */
+.text-center {
+  text-align: center;
+}
+
+/* ====== ALERT / PESAN ====== */
+.alert {
+  padding: 8px 12px;
+  margin: 10px 0 15px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  border: 1px solid #2e7d32;
+  color: #1b5e20;
+}
+
+.alert-error {
+  background: #ffebee;
+  border: 1px solid #c62828;
+  color: #b71c1c;
+}
+
+/* ====== LIST MENU SEDERHANA ====== */
+ul {
+  list-style: none;
+  margin-top: 8px;
+}
+
+ul li {
+  margin-bottom: 4px;
+}
+
+/* ====== RESPONSIVE SEDERHANA (HP) ====== */
+@media (max-width: 600px) {
+  .container {
+    margin: 20px 10px;
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  button,
+  input[type='submit'],
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

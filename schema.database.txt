@@ -1,0 +1,61 @@
+CREATE DATABASE db_penilaian_mhs;
+USE db_penilaian_mhs;
+
+CREATE TABLE tb_mahasiswa (
+  id_mhs INT AUTO_INCREMENT PRIMARY KEY,
+  npm VARCHAR(20) NOT NULL,
+  nama VARCHAR(100) NOT NULL,
+  prodi VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE tb_matakuliah (
+  id_mk INT AUTO_INCREMENT PRIMARY KEY,
+  kode_mk VARCHAR(20) NOT NULL,
+  nama_mk VARCHAR(100) NOT NULL,
+  sks INT NOT NULL
+);
+
+CREATE TABLE tb_nilai (
+  id_nilai INT AUTO_INCREMENT PRIMARY KEY,
+  id_mhs INT NOT NULL,
+  id_mk INT NOT NULL,
+  jumlah_hadir TINYINT,          
+  nilai_tugas DECIMAL(5,2),     
+  nilai_uts DECIMAL(5,2),
+  nilai_uas DECIMAL(5,2),
+  nilai_akhir DECIMAL(5,2),
+  grade CHAR(1),
+  FOREIGN KEY (id_mhs) REFERENCES tb_mahasiswa(id_mhs),
+  FOREIGN KEY (id_mk) REFERENCES tb_matakuliah(id_mk)
+);
+
+CREATE TABLE tb_admin (
+  id_admin INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL,
+  password VARCHAR(255) NOT NULL 
+);
+
+INSERT INTO tb_admin (username, password) VALUES ('admin', 'admin123');
+
+INSERT INTO tb_mahasiswa (npm, nama, prodi) VALUES
+('20123401', 'Andi Wijaya',   'Teknik Informatika'),
+('20123402', 'Budi Santoso',  'Teknik Informatika'),
+('20123403', 'Citra Lestari', 'Sistem Informasi'),
+('20123404', 'Dewi Kurnia',   'Sistem Informasi'),
+('20123405', 'Eko Prasetyo',  'Teknik Informatika');
+
+-- Mata Kuliah
+INSERT INTO tb_matakuliah (kode_mk, nama_mk, sks) VALUES
+('IF101', 'Pemrograman Web 2', 3),
+('IF102', 'Basis Data Lanjut', 3),
+('SI201', 'Analisis Sistem',   3);
+
+-- Nilai
+INSERT INTO tb_nilai 
+(id_mhs, id_mk, jumlah_hadir, nilai_tugas, nilai_uts, nilai_uas, nilai_akhir, grade)
+VALUES
+(1, 1, 12, 80, 75, 85, 82.50, 'A'),
+(2, 1, 11, 70, 65, 60, 66.67, 'C'),
+(3, 2,  9, 90, 90, 90,  0.00, 'E'),
+(4, 2, 10, NULL, 80, 85, 0.00, 'E'),
+(5, 3, 12, 60, 55, 65, 64.50, 'C');
